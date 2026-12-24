@@ -1,0 +1,1235 @@
+
+/* Techlynx Healthcare - Main Design */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f9ff;
+    color: #183153;
+}
+
+/* Header */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+/* Logo */
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-section img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-section span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0877c9;
+}
+
+/* Navigation */
+
+nav a {
+    text-decoration: none;
+    color: #183153;
+    margin: 0 12px;
+    font-weight: 600;
+}
+
+/* Buttons */
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0877c9;
+    color: white;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+/* Main Heading */
+
+h1 {
+    color: #0877c9;
+    text-align: center;
+    margin-top: 100px;
+    font-size: 38px;
+}
+
+p {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #53657a;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background: linear-gradient(120deg, #e8f5ff, #ffffff);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero-tag {
+    color: #0877c9;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    text-align: left;
+    margin-top: 20px;
+    font-size: 52px;
+    line-height: 1.2;
+    color: #12365b;
+}
+
+.hero p {
+    text-align: left;
+    line-height: 1.7;
+    margin-top: 20px;
+    font-size: 18px;
+}
+
+.hero-buttons {
+    margin-top: 30px;
+}
+
+.hero-buttons button {
+    padding: 14px 25px;
+    font-size: 15px;
+}
+
+.hero-buttons .secondary-btn {
+    background-color: #0877c9;
+    color: white;
+    border: 1px solid #0877c9;
+    padding: 14px 25px;
+    border-radius: 6px;
+}
+
+/* Healthcare Services Section */
+
+.services-section {
+    padding: 80px 6%;
+    background-color: #ffffff;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #0877c9;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-top: 15px;
+    color: #183153;
+}
+
+.section-heading p {
+    margin-top: 12px;
+    color: #53657a;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: #f5f9ff;
+    padding: 30px 22px;
+    border-radius: 12px;
+    border: 1px solid #e1edf8;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    color: #0877c9;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.service-card a {
+    color: #0877c9;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+/* Hospitals Section */
+
+.hospitals-section {
+    padding: 80px 6%;
+    background-color: #f5f9ff;
+}
+
+.hospitals-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.hospital-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e1edf8;
+    transition: 0.3s;
+}
+
+.hospital-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+}
+
+.hospital-image {
+    height: 170px;
+    background: linear-gradient(135deg, #dceeff, #eef7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+}
+
+.hospital-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hospital-info {
+    padding: 25px;
+}
+
+.hospital-tag {
+    color: #0877c9;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.hospital-info h3 {
+    margin-top: 12px;
+    margin-bottom: 15px;
+    color: #183153;
+    font-size: 21px;
+}
+
+.hospital-info p {
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    color: #53657a;
+}
+
+.hospital-info button {
+    margin: 15px 0 0;
+    padding: 12px 22px;
+    background-color: #0877c9;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .hospitals-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hospitals-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Doctors Section */
+
+.doctors-section {
+    padding: 80px 6%;
+    background-color: #ffffff;
+}
+
+.doctors-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.doctor-card {
+    background-color: #f5f9ff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e1edf8;
+    transition: 0.3s;
+}
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+}
+
+.doctor-image {
+    height: 250px;
+    overflow: hidden;
+    background-color: #e8f5ff;
+}
+
+.doctor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.doctor-info {
+    padding: 25px;
+}
+
+.doctor-info h3 {
+    color: #183153;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.doctor-info p {
+    text-align: left;
+    color: #0877c9;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.doctor-info span {
+    display: block;
+    color: #53657a;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.doctor-info button {
+    margin: 0;
+    padding: 12px 22px;
+    background-color: #0877c9;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .doctors-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .doctors-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Complete Healthcare Services Section */
+
+.complete-services-section {
+    padding: 85px 6%;
+    background: linear-gradient(135deg, #f0f8ff, #ffffff);
+}
+
+.complete-services-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.complete-service-card {
+    background-color: #ffffff;
+    padding: 30px 22px;
+    border-radius: 14px;
+    border: 1px solid #e1edf8;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.complete-service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.09);
+    border-color: #0877c9;
+}
+
+.complete-service-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8f5ff;
+    border-radius: 12px;
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.complete-service-card h3 {
+    color: #183153;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.complete-service-card p {
+    text-align: left;
+    color: #53657a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.complete-service-card a {
+    color: #0877c9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.complete-service-card a:hover {
+    color: #034f87;
+}
+
+@media (max-width: 1000px) {
+    .complete-services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .complete-services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .complete-services-section {
+        padding: 60px 5%;
+    }
+}
+
+/* Patient Support Section */
+
+.patient-support-section {
+    padding: 85px 6%;
+    background-color: #ffffff;
+}
+
+.patient-support-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.support-card {
+    background: #f5f9ff;
+    padding: 32px 25px;
+    border-radius: 14px;
+    border: 1px solid #e1edf8;
+    transition: all 0.3s ease;
+}
+
+.support-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    border-color: #0877c9;
+}
+
+.support-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e2f2ff;
+    border-radius: 12px;
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.support-card h3 {
+    color: #183153;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.support-card p {
+    text-align: left;
+    color: #53657a;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.support-card a {
+    color: #0877c9;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.support-card a:hover {
+    color: #034f87;
+}
+
+.emergency-support {
+    border-color: #ffd6d6;
+    background-color: #fff8f8;
+}
+
+.emergency-support .support-icon {
+    background-color: #ffe5e5;
+}
+
+.emergency-support h3 {
+    color: #c62828;
+}
+
+.emergency-support a {
+    color: #c62828;
+}
+
+@media (max-width: 900px) {
+    .patient-support-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .patient-support-container {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-support-section {
+        padding: 60px 5%;
+    }
+}
+
+/* Why Choose Techlynx Healthcare Section */
+
+.why-choose-section {
+    padding: 85px 6%;
+    background: linear-gradient(135deg, #eaf6ff, #ffffff);
+}
+
+.why-choose-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.why-card {
+    background-color: #ffffff;
+    padding: 32px 25px;
+    border-radius: 14px;
+    border: 1px solid #e1edf8;
+    transition: all 0.3s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    border-color: #0877c9;
+}
+
+.why-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e2f2ff;
+    border-radius: 12px;
+    font-size: 34px;
+    margin-bottom: 22px;
+}
+
+.why-card h3 {
+    color: #183153;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    text-align: left;
+    color: #53657a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .why-choose-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .why-choose-container {
+        grid-template-columns: 1fr;
+    }
+
+    .why-choose-section {
+        padding: 60px 5%;
+    }
+}
+
+/* About Techlynx Healthcare Section */
+
+.about-section {
+    padding: 90px 7%;
+    background-color: #ffffff;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image {
+    width: 100%;
+    height: 430px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.about-tag {
+    color: #0877c9;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.about-content h2 {
+    color: #183153;
+    font-size: 36px;
+    line-height: 1.3;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.about-content > p {
+    text-align: left;
+    color: #53657a;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-highlights {
+    margin-top: 30px;
+}
+
+.about-highlight {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.about-highlight > span {
+    font-size: 30px;
+    background-color: #e8f5ff;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.about-highlight h3 {
+    color: #0877c9;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.about-highlight p {
+    color: #53657a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-image {
+        height: 350px;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-section {
+        padding: 60px 5%;
+    }
+
+    .about-image {
+        height: 280px;
+    }
+}
+
+/* Hospital Partnership Section */
+
+.hospital-partnership-section {
+    padding: 85px 8%;
+    background: linear-gradient(120deg, #0877c9, #12365b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.partnership-content {
+    max-width: 850px;
+    color: #ffffff;
+}
+
+.partnership-tag {
+    color: #d5ecff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.partnership-content h2 {
+    color: #ffffff;
+    font-size: 36px;
+    line-height: 1.3;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.partnership-content > p {
+    color: #e8f5ff;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.partnership-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 35px 0;
+    text-align: left;
+}
+
+.partnership-features div {
+    color: #ffffff;
+    font-size: 15px;
+    background-color: rgba(255,255,255,0.12);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.partnership-btn {
+    background-color: #ffffff;
+    color: #0877c9;
+    padding: 15px 30px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 10px 0 0;
+    transition: 0.3s;
+}
+
+.partnership-btn:hover {
+    background-color: #e8f5ff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .hospital-partnership-section {
+        padding: 60px 5%;
+    }
+
+    .partnership-content h2 {
+        font-size: 27px;
+    }
+
+    .partnership-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Doctor Registration Section */
+
+.doctor-registration-section {
+    padding: 85px 7%;
+    background-color: #f5f9ff;
+}
+
+.doctor-registration-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.doctor-registration-content {
+    max-width: 650px;
+}
+
+.doctor-registration-tag {
+    color: #0877c9;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.doctor-registration-content h2 {
+    color: #183153;
+    font-size: 36px;
+    line-height: 1.3;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.doctor-registration-content > p {
+    text-align: left;
+    color: #53657a;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.doctor-registration-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.doctor-registration-features div {
+    background-color: #ffffff;
+    color: #183153;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e1edf8;
+    font-size: 14px;
+}
+
+.doctor-register-btn {
+    background-color: #0877c9;
+    color: #ffffff;
+    padding: 15px 28px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 0;
+    transition: 0.3s;
+}
+
+.doctor-register-btn:hover {
+    background-color: #034f87;
+    transform: translateY(-3px);
+}
+
+.doctor-registration-image {
+    height: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+}
+
+.doctor-registration-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .doctor-registration-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .doctor-registration-image {
+        height: 350px;
+    }
+}
+
+@media (max-width: 600px) {
+    .doctor-registration-section {
+        padding: 60px 5%;
+    }
+
+    .doctor-registration-content h2 {
+        font-size: 28px;
+    }
+
+    .doctor-registration-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Techlynx Healthcare Footer */
+
+.main-footer {
+    background-color: #102b46;
+    color: #ffffff;
+    padding: 65px 6% 0;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 50px;
+}
+
+.footer-column h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-column h2 span {
+    color: #38a9f5;
+}
+
+.footer-column h3 {
+    color: #38a9f5;
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.footer-column p {
+    color: #d1deeb;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.footer-column a {
+    display: block;
+    color: #d1deeb;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #38a9f5;
+    padding-left: 5px;
+}
+
+.footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.footer-social a {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 22px 0;
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #bdcddd;
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+@media (max-width: 1000px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .main-footer {
+        padding: 50px 6% 0;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+}
+/* Navigation Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+/* Hospital Search Section */
+
+.hospital-search-section {
+    max-width: 1000px;
+    margin: 35px auto 40px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e3edf7;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(20, 70, 120, 0.08);
+}
+
+.hospital-search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.hospital-search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid #d5e2ef;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.hospital-search-box input:focus {
+    border-color: #0877c9;
+    box-shadow: 0 0 0 3px rgba(8, 119, 201, 0.12);
+}
+
+.hospital-search-box button {
+    padding: 15px 25px;
+    background: #0877c9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hospital-search-box button:hover {
+    background: #055b9c;
+    transform: translateY(-2px);
+}
+
+.hospital-filter-box select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5e2ef;
+    border-radius: 10px;
+    background: #f8fbff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#hospitalResultsCount {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    .hospital-search-section {
+        margin: 25px 15px;
+        padding: 18px;
+    }
+
+    .hospital-search-box {
+        flex-direction: column;
+    }
+
+    .hospital-search-box button {
+        width: 100%;
+    }
+}
+
+/* Hospital Details Popup */
+
+.hospital-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(10, 30, 55, 0.65);
+    backdrop-filter: blur(5px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hospital-modal-content {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: hospitalPopup 0.3s ease;
+}
+
+.hospital-modal-content img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+.hospital-modal-content h2 {
+    color: #183153;
+    margin: 14px 0;
+    font-size: 25px;
+}
+
+.hospital-modal-content p {
+    color: #526477;
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+#modalHospitalType {
+    display: inline-block;
+    background: #e8f4ff;
+    color: #0877c9;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #183153;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.modal-close:hover {
+    background: #e8f4ff;
+    color: #0877c9;
+}
+
+@keyframes hospitalPopup {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .hospital-modal-content {
+        padding: 20px;
+    }
+
+    .hospital-modal-content img {
+        height: 180px;
+    }
+}
