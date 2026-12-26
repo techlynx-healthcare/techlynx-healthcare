@@ -163,22 +163,24 @@ const doctorCards = document.querySelectorAll(".doctor-card");
 
 function filterDoctors() {
 
-    const searchValue = doctorSearch.value.toLowerCase();
+    const searchValue = doctorSearch.value.toLowerCase().trim();
     const selectedSpecialization = specializationFilter.value;
 
     doctorCards.forEach((card) => {
 
         const doctorName = card.querySelector("h3").textContent.toLowerCase();
-        const specialization = card.querySelector(".doctor-info p").textContent;
+        const specialization = card.querySelector(".doctor-info p").textContent.toLowerCase();
 
-        const matchesName = doctorName.includes(searchValue);
+        const matchesSearch =
+            doctorName.includes(searchValue) ||
+            specialization.includes(searchValue);
 
         const matchesSpecialization =
             selectedSpecialization === "all" ||
-            specialization === selectedSpecialization;
+            specialization === selectedSpecialization.toLowerCase();
 
-        if (matchesName && matchesSpecialization) {
-            card.style.display = "block";
+        if (matchesSearch && matchesSpecialization) {
+            card.style.display = "";
         } else {
             card.style.display = "none";
         }
@@ -187,5 +189,6 @@ function filterDoctors() {
 }
 
 doctorSearch.addEventListener("input", filterDoctors);
-
 specializationFilter.addEventListener("change", filterDoctors);
+
+
