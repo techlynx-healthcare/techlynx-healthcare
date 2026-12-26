@@ -153,3 +153,39 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
+
+// Doctors Search and Filter Functionality
+
+const doctorSearch = document.getElementById("doctorSearch");
+const specializationFilter = document.getElementById("specializationFilter");
+
+const doctorCards = document.querySelectorAll(".doctor-card");
+
+function filterDoctors() {
+
+    const searchValue = doctorSearch.value.toLowerCase();
+    const selectedSpecialization = specializationFilter.value;
+
+    doctorCards.forEach((card) => {
+
+        const doctorName = card.querySelector("h3").textContent.toLowerCase();
+        const specialization = card.querySelector(".doctor-info p").textContent;
+
+        const matchesName = doctorName.includes(searchValue);
+
+        const matchesSpecialization =
+            selectedSpecialization === "all" ||
+            specialization === selectedSpecialization;
+
+        if (matchesName && matchesSpecialization) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+}
+
+doctorSearch.addEventListener("input", filterDoctors);
+
+specializationFilter.addEventListener("change", filterDoctors);

@@ -1233,3 +1233,59 @@ section {
         height: 180px;
     }
 }
+
+/* Doctors Search and Filter */
+
+.doctors-search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 30px auto;
+    max-width: 750px;
+    padding: 0 20px;
+}
+
+.doctors-search input,
+.doctors-search select {
+    width: 50%;
+    padding: 14px 18px;
+    border: 1px solid #d5e1ec;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    color: #333333;
+    transition: 0.3s;
+}
+
+.doctors-search input:focus,
+.doctors-search select:focus {
+    border-color: #1685d4;
+    box-shadow: 0 0 8px rgba(22, 133, 212, 0.15);
+}
+
+.doctors-search input::placeholder {
+    color: #999999;
+}
+
+@media (max-width: 600px) {
+    .doctors-search {
+        flex-direction: column;
+    }
+
+    .doctors-search input,
+    .doctors-search select {
+        width: 100%;
+    }
+}
+.doctors-search {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 10;
+    background: #eef7ff;
+    padding: 20px;
+    border: 2px solid blue;
+}
