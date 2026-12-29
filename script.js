@@ -255,42 +255,74 @@ if (appointmentDateInput) {
 
 // Submit Appointment
 
-function submitAppointment(event) {
+
+async function submitAppointment(event) {
 
     event.preventDefault();
 
     const patientName = document.getElementById("patientName").value.trim();
-
     const patientMobile = document.getElementById("patientMobile").value.trim();
-
     const appointmentDate = document.getElementById("appointmentDate").value;
-
     const appointmentTime = document.getElementById("appointmentTime").value;
-
     const doctorName = document.getElementById("popupDoctorName").textContent;
+    const specialization = document.getElementById("popupDoctorSpecialization").textContent;
 
     if (!/^[0-9]{10}$/.test(patientMobile)) {
-
         alert("Please enter a valid 10-digit mobile number.");
-
         return;
-
     }
 
-    alert(
-        "Appointment Request Submitted Successfully!\n\n" +
-        "Patient: " + patientName + "\n" +
-        "Doctor: " + doctorName + "\n" +
-        "Date: " + appointmentDate + "\n" +
-        "Time: " + appointmentTime
-    );
+    const submitButton = document.querySelector("#appointmentForm button[type='submit']");
 
-    document.getElementById("appointmentForm").reset();
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
 
-    document.getElementById("appointmentForm").style.display = "none";
+    try {
 
-    closeDoctorProfile();
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
 
+        if (userError) throw userError;
+
+        if (!user) {
+            alert("Please login before booking an appointment.");
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("appointments")
+            .insert([{
+                patient_id: user.id,
+                patient_name: patientName,
+                patient_mobile: patientMobile,
+                doctor_name: doctorName,
+                specialization: specialization,
+                appointment_date: appointmentDate,
+                appointment_time: appointmentTime
+            }]);
+
+        if (error) throw error;
+
+        alert(
+            "Appointment Request Submitted Successfully!\n\n" +
+            "Your appointment has been saved."
+        );
+
+        document.getElementById("appointmentForm").reset();
+        document.getElementById("appointmentForm").style.display = "none";
+        closeDoctorProfile();
+
+    } catch (error) {
+
+        console.error("Appointment Error:", error);
+        alert("Appointment submission failed: " + error.message);
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Appointment";
+
+    }
 }
 
 // ==================================
