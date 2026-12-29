@@ -1470,3 +1470,66 @@ section {
     color: #087f8c;
     font-weight: bold;
 }
+
+/* Patient Profile Card */
+.patient-profile-card {
+    background: #ffffff;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.patient-profile-card h3 {
+    color: #075985;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.patient-profile-card p {
+    margin: 12px 0;
+    color: #334155;
+    font-size: 15px;
+}
+
+/* Appointment Summary */
+.appointment-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.summary-card {
+    padding: 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.summary-card h3 {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #075985;
+}
+
+@media (max-width: 768px) {
+    .appointment-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .appointment-summary {
+        grid-template-columns: 1fr;
+    }
+}

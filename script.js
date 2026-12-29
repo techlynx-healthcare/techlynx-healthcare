@@ -468,6 +468,7 @@ document.getElementById("myAppointmentsLink").addEventListener("click", async fu
 
 
 // Load Patient Appointments from Supabase
+
 async function loadMyAppointments() {
 
     const appointmentsList = document.getElementById("appointmentsList");
@@ -486,6 +487,20 @@ async function loadMyAppointments() {
             return;
         }
 
+        // Patient Profile
+        const patientName =
+            user.user_metadata?.full_name || "Patient";
+
+        document.getElementById("patientWelcomeName").textContent =
+            "Welcome, " + patientName + "!";
+
+        document.getElementById("dashboardPatientName").textContent =
+            patientName;
+
+        document.getElementById("dashboardPatientEmail").textContent =
+            user.email || "Not available";
+
+        // Fetch Appointments
         const { data, error } = await supabaseClient
             .from("appointments")
             .select("patient_name, doctor_name, specialization, appointment_date, appointment_time, status")
@@ -494,14 +509,30 @@ async function loadMyAppointments() {
 
         if (error) throw error;
 
+        const appointments = data || [];
+
+        // Appointment Summary
+        document.getElementById("totalAppointments").textContent =
+            appointments.length;
+
+        document.getElementById("pendingAppointments").textContent =
+            appointments.filter(a => a.status === "Pending").length;
+
+        document.getElementById("confirmedAppointments").textContent =
+            appointments.filter(a => a.status === "Confirmed").length;
+
+        document.getElementById("rejectedAppointments").textContent =
+            appointments.filter(a => a.status === "Rejected").length;
+
+        // Display Appointment Cards
         appointmentsList.innerHTML = "";
 
-        if (!data || data.length === 0) {
+        if (appointments.length === 0) {
             appointmentsList.textContent = "No appointments found.";
             return;
         }
 
-        data.forEach(function (appointment) {
+        appointments.forEach(function (appointment) {
 
             const card = document.createElement("div");
             card.className = "appointment-card";
@@ -537,4 +568,3 @@ async function loadMyAppointments() {
 
     }
 }
-
