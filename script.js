@@ -423,7 +423,10 @@ document.getElementById("authForm").addEventListener("submit", async function (e
 
             message.textContent = "Login successful! Welcome to Techlynx Healthcare.";
 
-            setTimeout(closeAuthPopup, 1500);
+// Show My Appointments link after login
+document.getElementById("myAppointmentsLink").style.display = "inline-block";
+
+setTimeout(closeAuthPopup, 1500);
         }
 
     } catch (error) {
@@ -435,5 +438,91 @@ document.getElementById("authForm").addEventListener("submit", async function (e
         submitButton.disabled = false;
     }
 });
+// My Appointments Dashboard
+document.getElementById("myAppointmentsLink").addEventListener("click", async function (event) {
 
+    event.preventDefault();
+
+    const dashboard = document.getElementById("myAppointments");
+
+    dashboard.style.display = "block";
+
+    dashboard.scrollIntoView({
+        behavior: "smooth"
+    });
+
+    await loadMyAppointments();
+});
+
+
+// Load Patient Appointments from Supabase
+async function loadMyAppointments() {
+
+    const appointmentsList = document.getElementById("appointmentsList");
+
+    appointmentsList.textContent = "Loading your appointments...";
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            appointmentsList.textContent = "Please login to view your appointments.";
+            return;
+        }
+
+        const { data, error } = await supabaseClient
+            .from("appointments")
+            .select("patient_name, doctor_name, specialization, appointment_date, appointment_time, status")
+            .eq("patient_id", user.id)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        appointmentsList.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            appointmentsList.textContent = "No appointments found.";
+            return;
+        }
+
+        data.forEach(function (appointment) {
+
+            const card = document.createElement("div");
+            card.className = "appointment-card";
+
+            const details = [
+                ["Patient", appointment.patient_name],
+                ["Doctor", appointment.doctor_name],
+                ["Specialization", appointment.specialization || "Not available"],
+                ["Date", appointment.appointment_date],
+                ["Time", appointment.appointment_time],
+                ["Status", appointment.status]
+            ];
+
+            details.forEach(function (detail) {
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent = detail[0] + ": " + detail[1];
+
+                card.appendChild(paragraph);
+
+            });
+
+            appointmentsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Appointments Error:", error);
+
+        appointmentsList.textContent =
+            "Unable to load appointments: " + error.message;
+
+    }
+}
 

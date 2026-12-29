@@ -1426,3 +1426,47 @@ section {
     text-align: center;
     font-size: 14px;
 }
+/* Patient Dashboard */
+
+.patient-dashboard {
+    padding: 60px 8%;
+    background: #f4f8fc;
+    min-height: 400px;
+}
+
+.dashboard-welcome {
+    background: linear-gradient(135deg, #087f8c, #075985);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin: 30px 0;
+}
+
+.dashboard-welcome h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    font-size: 15px;
+}
+
+.appointment-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.appointment-card p {
+    margin: 12px 0;
+    color: #334155;
+    font-size: 15px;
+}
+
+.appointment-card p:last-child {
+    color: #087f8c;
+    font-weight: bold;
+}
