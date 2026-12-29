@@ -29,12 +29,53 @@
 
 
         <div class="header-buttons">
-            <button class="login-btn">Login</button>
-            <button class="register-btn">Register</button>
-        </div>
+    <button class="login-btn" id="loginBtn" type="button">Login</button>
+    <button class="register-btn" id="registerBtn" type="button">Register</button>
+</div>
 
     </header>
+<!-- Authentication Popup -->
+<div id="authPopup" class="doctor-popup">
+    <div class="doctor-popup-content">
 
+        <span class="close-doctor-popup" onclick="closeAuthPopup()">&times;</span>
+
+        <h2 id="authTitle">Patient Login</h2>
+
+        <form id="authForm">
+
+            <input
+                type="text"
+                id="authName"
+                placeholder="Full Name"
+                style="display:none;"
+            >
+
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="Email Address"
+                required
+            >
+
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Password"
+                required
+                minlength="6"
+            >
+
+            <button type="submit" id="authSubmitBtn">
+                Login
+            </button>
+
+        </form>
+
+        <p id="authMessage"></p>
+
+    </div>
+</div>
     <!-- Hero Section -->
     
 <section class="hero" id="home">
@@ -269,7 +310,7 @@
                 <h3>Dr. Rahul Sharma</h3>
                 <p>General Physician</p>
                 <span>8 Years Experience</span>
-                <button>View Profile</button>
+                <button onclick="viewDoctorProfile(this)">View Profile</button>
             </div>
         </div>
 
@@ -282,7 +323,7 @@
                 <h3>Dr. Priya Reddy</h3>
                 <p>Cardiologist</p>
                 <span>10 Years Experience</span>
-                <button>View Profile</button>
+                <button onclick="viewDoctorProfile(this)">View Profile</button>
             </div>
         </div>
 
@@ -295,12 +336,83 @@
                 <h3>Dr. Arjun Kumar</h3>
                 <p>Dermatologist</p>
                 <span>6 Years Experience</span>
-                <button>View Profile</button>
+                <button onclick="viewDoctorProfile(this)">View Profile</button>
             </div>
         </div>
 
     </div>
 </section>
+
+<!-- Doctor Profile Popup -->
+<div id="doctorProfilePopup" class="doctor-popup">
+
+    <div class="doctor-popup-content">
+
+        <span class="close-doctor-popup"
+              onclick="closeDoctorProfile()">&times;</span>
+
+        <h2 id="popupDoctorName">Doctor Name</h2>
+
+        <p id="popupDoctorSpecialization">Specialization</p>
+
+        <p id="popupDoctorExperience">Experience</p>
+
+        <button type="button" onclick="showAppointmentForm()">
+            Book Appointment
+        </button>
+
+        <!-- Appointment Booking Form -->
+        <form id="appointmentForm"
+              style="display: none;"
+              onsubmit="submitAppointment(event)">
+
+            <h3>Book Your Appointment</h3>
+
+            <input
+                type="text"
+                id="patientName"
+                placeholder="Patient Full Name"
+                required
+            >
+
+            <input
+                type="tel"
+                id="patientMobile"
+                placeholder="Mobile Number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label for="appointmentDate">Appointment Date</label>
+            <input
+                type="date"
+                id="appointmentDate"
+                required
+            >
+
+            <label for="appointmentTime">Preferred Time</label>
+            <select id="appointmentTime" required>
+                <option value="">Select Time</option>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+            </select>
+
+            <button type="submit">Submit Appointment</button>
+
+        </form>
+
+        <button type="button" onclick="closeDoctorProfile()">
+            Close
+        </button>
+
+    </div>
+
+</div>
 
 <!-- Complete Healthcare Services Section -->
 
@@ -670,8 +782,8 @@
 </footer>
 
 
-    <script src="script.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
 </body>
 </html>
 

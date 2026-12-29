@@ -190,5 +190,218 @@ function filterDoctors() {
 
 doctorSearch.addEventListener("input", filterDoctors);
 specializationFilter.addEventListener("change", filterDoctors);
+// Doctor Profile Popup Functionality
+
+function viewDoctorProfile(button) {
+
+    const doctorCard = button.closest(".doctor-card");
+
+    const doctorName = doctorCard.querySelector("h3").textContent;
+
+    const specialization = doctorCard.querySelector(".doctor-info p").textContent;
+
+    const experience = doctorCard.querySelector(".doctor-info span").textContent;
+
+    document.getElementById("popupDoctorName").textContent = doctorName;
+
+    document.getElementById("popupDoctorSpecialization").textContent = specialization;
+
+    document.getElementById("popupDoctorExperience").textContent = experience;
+
+    document.getElementById("doctorProfilePopup").style.display = "flex";
+}
+
+
+// Close Doctor Profile Popup
+
+function closeDoctorProfile() {
+
+    document.getElementById("doctorProfilePopup").style.display = "none";
+
+}
+
+// Show Appointment Booking Form
+
+function showAppointmentForm() {
+
+    const appointmentForm = document.getElementById("appointmentForm");
+
+    appointmentForm.style.display = "block";
+
+    appointmentForm.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+
+// Set minimum appointment date to today
+
+const appointmentDateInput = document.getElementById("appointmentDate");
+
+if (appointmentDateInput) {
+
+    const today = new Date();
+
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    appointmentDateInput.min = localDate;
+
+}
+
+
+// Submit Appointment
+
+function submitAppointment(event) {
+
+    event.preventDefault();
+
+    const patientName = document.getElementById("patientName").value.trim();
+
+    const patientMobile = document.getElementById("patientMobile").value.trim();
+
+    const appointmentDate = document.getElementById("appointmentDate").value;
+
+    const appointmentTime = document.getElementById("appointmentTime").value;
+
+    const doctorName = document.getElementById("popupDoctorName").textContent;
+
+    if (!/^[0-9]{10}$/.test(patientMobile)) {
+
+        alert("Please enter a valid 10-digit mobile number.");
+
+        return;
+
+    }
+
+    alert(
+        "Appointment Request Submitted Successfully!\n\n" +
+        "Patient: " + patientName + "\n" +
+        "Doctor: " + doctorName + "\n" +
+        "Date: " + appointmentDate + "\n" +
+        "Time: " + appointmentTime
+    );
+
+    document.getElementById("appointmentForm").reset();
+
+    document.getElementById("appointmentForm").style.display = "none";
+
+    closeDoctorProfile();
+
+}
+
+// ==================================
+// SUPABASE CONNECTION
+// ==================================
+
+const SUPABASE_URL = "https://kpyxomrqpdybfjkmpkle.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fTJOICabPth57lOtgqoqGQ_34lvBaub";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+// ==================================
+// LOGIN AND REGISTER POPUP
+// ==================================
+
+let authMode = "login";
+
+function openAuthPopup(mode) {
+    authMode = mode;
+
+    document.getElementById("authPopup").style.display = "flex";
+
+    document.getElementById("authTitle").textContent =
+        mode === "register" ? "Patient Registration" : "Patient Login";
+
+    document.getElementById("authSubmitBtn").textContent =
+        mode === "register" ? "Register" : "Login";
+
+    document.getElementById("authName").style.display =
+        mode === "register" ? "block" : "none";
+
+    document.getElementById("authName").required =
+        mode === "register";
+
+    document.getElementById("authMessage").textContent = "";
+    document.getElementById("authForm").reset();
+}
+
+function closeAuthPopup() {
+    document.getElementById("authPopup").style.display = "none";
+}
+
+document.getElementById("loginBtn").addEventListener("click", function () {
+    openAuthPopup("login");
+});
+
+document.getElementById("registerBtn").addEventListener("click", function () {
+    openAuthPopup("register");
+});
+
+// ==================================
+// PATIENT AUTHENTICATION
+// ==================================
+
+document.getElementById("authForm").addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById("authName").value.trim();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+
+    const message = document.getElementById("authMessage");
+    const submitButton = document.getElementById("authSubmitBtn");
+
+    submitButton.disabled = true;
+    message.textContent = "Please wait...";
+
+    try {
+        if (authMode === "register") {
+
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        full_name: name
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            message.textContent = data.session
+                ? "Registration successful! You are logged in."
+                : "Registration successful! Please check your email to verify your account.";
+
+        } else {
+
+            const { error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) throw error;
+
+            message.textContent = "Login successful! Welcome to Techlynx Healthcare.";
+
+            setTimeout(closeAuthPopup, 1500);
+        }
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        submitButton.disabled = false;
+    }
+});
 
 
