@@ -503,7 +503,7 @@ async function loadMyAppointments() {
         // Fetch Appointments
         const { data, error } = await supabaseClient
             .from("appointments")
-            .select("patient_name, doctor_name, specialization, appointment_date, appointment_time, status")
+            .select("id, patient_name, doctor_name, specialization, appointment_date, appointment_time, status")
             .eq("patient_id", user.id)
             .order("created_at", { ascending: false });
 
@@ -556,7 +556,32 @@ async function loadMyAppointments() {
             });
 
             appointmentsList.appendChild(card);
+            if (appointment.status === "Pending") {
+    const cancelButton = document.createElement("button");
+    cancelButton.textContent = "Cancel Appointment";
+    cancelButton.className = "cancel-appointment-btn";
 
+    cancelButton.onclick = async function () {
+        if (!confirm("Are you sure you want to cancel this appointment?")) return;
+
+        const { error } = await supabaseClient
+            .from("appointments")
+            .update({ status: "Cancelled" })
+            .eq("id", appointment.id)
+            .eq("patient_id", (await supabaseClient.auth.getUser()).data.user.id)
+            .eq("status", "Pending");
+
+        if (error) {
+            alert("Cancellation failed: " + error.message);
+            return;
+        }
+
+        alert("Appointment cancelled successfully!");
+        await loadMyAppointments();
+    };
+
+    card.appendChild(cancelButton);
+}
         });
 
     } catch (error) {

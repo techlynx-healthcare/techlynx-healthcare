@@ -1533,3 +1533,17 @@ section {
         grid-template-columns: 1fr;
     }
 }
+.cancel-appointment-btn {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.cancel-appointment-btn:hover {
+    background: #b91c1c;
+}
