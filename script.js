@@ -336,7 +336,19 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
 );
+// Check existing patient login session on page load
+supabaseClient.auth.getSession().then(({ data, error }) => {
 
+    if (error) {
+        console.error("Session Error:", error);
+        return;
+    }
+
+    if (data.session) {
+        document.getElementById("myAppointmentsLink").style.display = "inline-block";
+    }
+
+});
 // ==================================
 // LOGIN AND REGISTER POPUP
 // ==================================
