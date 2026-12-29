@@ -555,7 +555,7 @@ async function loadMyAppointments() {
 
             });
 
-            appointmentsList.appendChild(card);
+           
             if (appointment.status === "Pending") {
     const cancelButton = document.createElement("button");
     cancelButton.textContent = "Cancel Appointment";
@@ -577,14 +577,17 @@ async function loadMyAppointments() {
         }
 
         alert("Appointment cancelled successfully!");
-        await loadMyAppointments();
-    };
+await loadMyAppointments();
+};
 
-    card.appendChild(cancelButton);
+card.appendChild(cancelButton);
 }
-        });
 
-    } catch (error) {
+appointmentsList.appendChild(card);
+
+});
+
+} catch (error) {
 
         console.error("Appointments Error:", error);
 
