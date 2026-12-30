@@ -1730,7 +1730,12 @@ html {
 body {
     background: linear-gradient(135deg, #e0f2fe, #ecfeff, #f3e8ff) !important;
 }
-
+/* Mobile Header Fix */
+@media (max-width: 768px) {
+    .header {
+        position: relative !important;
+    }
+}
 .navigation {
     background: rgba(255,255,255,0.9) !important;
     backdrop-filter: blur(20px) !important;
@@ -2704,3 +2709,22 @@ html {
 .header-buttons #patientLogoutBtn { width:100px !important; min-width:100px !important; max-width:100px !important; height:42px !important; flex:0 0 100px !important; font-size:14px !important; padding:0 !important; }
 
 .header-buttons #patientLogoutBtn { width:104px !important; min-width:104px !important; max-width:104px !important; height:40px !important; flex:0 0 104px !important; font-size:13.3333px !important; font-weight:normal !important; padding:0 !important; margin:0 !important; background:#dc2626 !important; color:white !important; border:1px solid #dc2626 !important; border-radius:8px !important; box-sizing:border-box !important; }
+
+
+
+
+@media(max-width:768px){.header{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important}.navigation{position:static!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;width:100%!important;order:3}.header-buttons{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}}
+@media (max-width: 768px) {
+    .navigation {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    .header-buttons {
+        width: 100% !important;
+        margin: 0 !important;
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+    }
+}
