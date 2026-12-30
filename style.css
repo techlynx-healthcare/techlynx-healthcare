@@ -247,9 +247,11 @@ p {
     transition: 0.3s;
 }
 
-.hospital-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.09);
+.hospital-card:hover,
+.doctor-card:hover {
+    transform: translateY(-15px) scale(1.04) !important;
+    box-shadow: 0 25px 50px rgba(37, 99, 235, 0.3) !important;
+    border: 2px solid #60a5fa !important;
 }
 
 .hospital-image {
@@ -1546,4 +1548,1113 @@ section {
 
 .cancel-appointment-btn:hover {
     background: #b91c1c;
+}
+
+/* =================================
+   TECHLYNX HEALTHCARE - PREMIUM UI
+   3D + GLASSMORPHISM DESIGN
+================================= */
+
+:root {
+    --tl-primary: #075985;
+    --tl-blue: #2563eb;
+    --tl-cyan: #06b6d4;
+    --tl-purple: #7c3aed;
+    --tl-bg: #f0f7ff;
+    --tl-glass: rgba(255, 255, 255, 0.78);
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #ecfeff,
+        #f5f3ff
+    );
+    color: #1e293b;
+}
+
+/* Modern Headings */
+h1, h2, h3 {
+    letter-spacing: -0.5px;
+}
+
+/* Modern Buttons */
+button,
+.btn,
+.hero button {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+}
+
+/* Glassmorphism Cards */
+.patient-profile-card,
+.summary-card,
+.appointment-card {
+    background: var(--tl-glass);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(30,64,175,0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.patient-profile-card:hover,
+.summary-card:hover,
+.appointment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(37,99,235,0.15);
+}
+
+/* Colorful Dashboard Numbers */
+.summary-card p {
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* Appointment Cards */
+.appointment-card {
+    padding: 24px;
+    margin: 18px 0;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .patient-profile-card,
+    .summary-card,
+    .appointment-card {
+        border-radius: 14px;
+    }
+}
+
+/* ===== TECHLYNX PREMIUM 3D UI ===== */
+
+/* Navigation Glass Effect */
+.navigation {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #075985, #2563eb, #06b6d4);
+    border-radius: 0 0 35px 35px;
+    box-shadow: 0 18px 40px rgba(37,99,235,0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1,
+.hero h2,
+.hero p {
+    color: #ffffff;
+}
+
+/* Hospital Cards */
+.hospital-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 12px 28px rgba(15,23,42,0.09);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.hospital-card:hover {
+    transform: translateY(-9px) scale(1.015);
+    box-shadow: 0 22px 40px rgba(37,99,235,0.18);
+}
+
+/* Doctor Cards */
+.doctor-card {
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 12px 28px rgba(15,23,42,0.09);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 22px 40px rgba(6,182,212,0.18);
+}
+
+/* Services Cards */
+.complete-service-card {
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff, #eff6ff);
+    border: 1px solid rgba(255,255,255,0.9);
+    box-shadow: 0 12px 28px rgba(15,23,42,0.08);
+    transition: all 0.35s ease;
+}
+
+.complete-service-card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+    box-shadow: 0 20px 38px rgba(124,58,237,0.15);
+}
+
+/* Mobile Improvements */
+@media (max-width: 768px) {
+    .hero {
+        border-radius: 0 0 22px 22px;
+    }
+
+    .hospital-card,
+.doctor-card,
+.complete-service-card {
+    transform: perspective(1000px) rotateX(3deg) !important;
+    transform-style: preserve-3d !important;
+    box-shadow: 0 18px 35px rgba(37,99,235,0.25) !important;
+}
+}
+
+/* TECHLYNX FINAL DESIGN OVERRIDE */
+body {
+    background: linear-gradient(135deg, #e0f2fe, #ecfeff, #f3e8ff) !important;
+}
+
+.navigation {
+    background: rgba(255,255,255,0.9) !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+}
+
+.hero {
+    background: linear-gradient(135deg, #075985, #2563eb, #06b6d4) !important;
+    border-radius: 0 0 35px 35px !important;
+    box-shadow: 0 20px 45px rgba(37,99,235,0.3) !important;
+}
+
+.hospital-card, .doctor-card, .complete-service-card {
+    border-radius: 22px !important;
+    box-shadow: 0 15px 35px rgba(37,99,235,0.14) !important;
+    transition: all 0.35s ease !important;
+}
+
+.hospital-card:hover, .doctor-card:hover, .complete-service-card:hover {
+    transform: translateY(-10px) scale(1.02) !important;
+    box-shadow: 0 22px 40px rgba(37,99,235,0.25) !important;
+}
+
+/* ===== TECHLYNX HEALTHCARE - 3D PREMIUM REDESIGN ===== */
+
+body {
+    background: linear-gradient(135deg, #eaf4ff, #f4f0ff, #e8fbff) !important;
+}
+
+/* 3D HERO */
+.hero {
+    min-height: 540px !important;
+    background: linear-gradient(125deg, #082f65, #075985, #2563eb, #06b6d4) !important;
+    border-radius: 0 0 45px 45px !important;
+    box-shadow: 0 25px 60px rgba(7, 89, 133, 0.3) !important;
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    right: 8%;
+    top: 8%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.45), rgba(255,255,255,.04) 65%);
+    border: 1px solid rgba(255,255,255,.3);
+    box-shadow: inset -20px -20px 50px rgba(0,0,0,.12), 0 25px 60px rgba(0,0,0,.15);
+    z-index: -1;
+}
+
+.hero::after {
+    content: "+";
+    position: absolute;
+    right: 18%;
+    top: 22%;
+    font-size: 150px;
+    font-weight: 200;
+    color: rgba(255,255,255,.18);
+    transform: rotate(15deg);
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 64px) !important;
+    line-height: 1.12;
+    text-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
+
+.hero-tag {
+    color: #a5f3fc !important;
+}
+
+.hero p {
+    color: #e0f2fe !important;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* GLASS NAVIGATION */
+.navigation {
+    background: rgba(255,255,255,.78) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    box-shadow: 0 10px 35px rgba(15,23,42,.10) !important;
+    border-radius: 16px;
+}
+
+/* 3D BUTTONS */
+button, .btn, .hero-buttons button {
+    border-radius: 13px !important;
+    transition: transform .25s ease, box-shadow .25s ease !important;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 12px 25px rgba(37,99,235,.28) !important;
+}
+
+/* 3D HOSPITAL AND DOCTOR CARDS */
+.hospital-card,
+.doctor-card,
+.complete-service-card {
+    position: relative;
+    border-radius: 22px !important;
+    overflow: hidden;
+    background: linear-gradient(145deg, #ffffff, #edf5ff) !important;
+    border: 1px solid rgba(255,255,255,.95) !important;
+    box-shadow: 0 12px 25px rgba(30,64,175,.10),
+                0 25px 45px rgba(30,64,175,.06) !important;
+    transition: transform .35s ease, box-shadow .35s ease !important;
+    transform-style: preserve-3d;
+}
+
+.hospital-card:hover,
+.doctor-card:hover,
+.complete-service-card:hover {
+    transform: perspective(900px) translateY(-12px) rotateX(3deg) rotateY(-2deg) !important;
+    box-shadow: 0 25px 45px rgba(37,99,235,.20),
+                0 12px 20px rgba(6,182,212,.12) !important;
+}
+
+.hospital-card img,
+.doctor-card img {
+    transition: transform .5s ease;
+}
+
+.hospital-card:hover img,
+.doctor-card:hover img {
+    transform: scale(1.06);
+}
+
+/* SECTION HEADINGS */
+section h2 {
+    color: #123b70;
+    letter-spacing: -.7px;
+}
+
+/* PATIENT DASHBOARD GLASS CARDS */
+.patient-profile-card,
+.summary-card,
+.appointment-card {
+    background: rgba(255,255,255,.78) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.95) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 35px rgba(30,64,175,.10) !important;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.patient-profile-card:hover,
+.summary-card:hover,
+.appointment-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px rgba(37,99,235,.17) !important;
+}
+
+/* SMOOTH PAGE */
+html {
+    scroll-behavior: smooth;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 430px !important;
+        border-radius: 0 0 25px 25px !important;
+    }
+
+    .hero::before {
+        width: 220px;
+        height: 220px;
+        right: -70px;
+        top: 12%;
+    }
+
+    .hero::after {
+        right: 8%;
+        font-size: 100px;
+    }
+
+    .hospital-card:hover,
+    .doctor-card:hover,
+    .complete-service-card:hover {
+        transform: translateY(-5px) !important;
+    }
+}
+/* FLOATING MEDICAL ELEMENTS */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content::after {
+    content: "✚  🏥  💊";
+    position: absolute;
+    right: -300px;
+    top: 40px;
+    font-size: 38px;
+    letter-spacing: 35px;
+    opacity: 0.35;
+    animation: medicalFloat 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes medicalFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-25px) rotate(8deg);
+    }
+}
+/* PREMIUM 3D CARD HOVER */
+.hospital-card,
+.doctor-card {
+    transform: perspective(1000px) translateZ(0);
+    transition: all 0.4s ease !important;
+    box-shadow: 0 8px 20px rgba(0, 80, 180, 0.12) !important;
+}
+
+.hospital-card:hover,
+.doctor-card:hover {
+    transform: perspective(1000px) translateY(-15px) rotateX(4deg) scale(1.02) !important;
+    box-shadow: 0 25px 45px rgba(0, 80, 180, 0.25) !important;
+}
+
+.hospital-card img,
+.doctor-card img {
+    transition: transform 0.5s ease !important;
+}
+
+.hospital-card:hover img,
+.doctor-card:hover img {
+    transform: scale(1.08) !important;
+}
+.hospital-card,
+.doctor-card {
+    background: linear-gradient(145deg, #ffffff, #dbeafe) !important;
+    border: 2px solid #93c5fd !important;
+    border-radius: 24px !important;
+    box-shadow: 0 15px 30px rgba(0, 70, 160, 0.2) !important;
+    transition: transform 0.4s ease, box-shadow 0.4s ease !important;
+    transform: translateY(0) !important;
+}
+
+.hospital-card:hover,
+.doctor-card:hover {
+    transform: translateY(-18px) scale(1.04) !important;
+    box-shadow: 0 30px 55px rgba(0, 70, 160, 0.35) !important;
+    border-color: #2563eb !important;
+}
+/* TECHLYNX PREMIUM CARD DESIGN */
+
+.hospital-card,
+.doctor-card {
+    background: linear-gradient(145deg, #ffffff, #e8f3ff) !important;
+    border: 1px solid #bfdbfe !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 30px rgba(30, 64, 175, 0.15) !important;
+    transition: all 0.4s ease !important;
+    transform: translateY(0);
+}
+
+.hospital-card:hover,
+.doctor-card:hover {
+    transform: translateY(-15px) scale(1.03) !important;
+    box-shadow: 0 28px 50px rgba(37, 99, 235, 0.28) !important;
+    border-color: #2563eb !important;
+}
+/* PREMIUM IMAGE ZOOM */
+.hospital-card img,
+.doctor-card img,
+.hospital-image img,
+.doctor-image img {
+    transition: transform 0.6s ease !important;
+}
+
+.hospital-card:hover img,
+.doctor-card:hover img {
+    transform: scale(1.08) !important;
+}
+
+.hospital-image,
+.doctor-image {
+    overflow: hidden;
+}
+/* PREMIUM PATIENT DASHBOARD */
+.patient-dashboard {
+    background: linear-gradient(135deg, #eaf4ff, #f3f0ff) !important;
+    border-radius: 25px;
+    padding: 30px !important;
+}
+
+.patient-profile-card,
+.summary-card,
+.appointment-card {
+    border-radius: 22px !important;
+    background: rgba(255,255,255,0.85) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid white !important;
+    box-shadow: 0 12px 30px rgba(37,99,235,0.13) !important;
+    transition: all 0.35s ease !important;
+}
+
+.patient-profile-card:hover,
+.summary-card:hover,
+.appointment-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 40px rgba(37,99,235,0.22) !important;
+}
+/* TECHLYNX DASHBOARD PREMIUM UI */
+
+.patient-dashboard {
+    background: linear-gradient(135deg, #eaf4ff, #f3f0ff) !important;
+    border-radius: 25px !important;
+    padding: 30px !important;
+}
+
+.patient-profile-card,
+.appointment-summary .summary-card {
+    background: rgba(255,255,255,0.88) !important;
+    backdrop-filter: blur(18px);
+    border: 1px solid #ffffff !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 30px rgba(37,99,235,0.15) !important;
+    transition: all 0.35s ease !important;
+}
+
+.patient-profile-card:hover,
+.appointment-summary .summary-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 22px 40px rgba(37,99,235,0.22) !important;
+}
+/* ===== PREMIUM NAVIGATION BUTTONS ===== */
+
+.navigation a {
+    display: inline-block !important;
+    padding: 11px 18px !important;
+    margin: 0 3px !important;
+    border-radius: 12px !important;
+    color: #183153 !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.navigation a:hover {
+    background: linear-gradient(135deg, #2563eb, #06b6d4) !important;
+    color: #ffffff !important;
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 22px rgba(37,99,235,0.35) !important;
+}
+
+/* ===== LOGIN & REGISTER BUTTONS ===== */
+
+.login-btn,
+.register-btn {
+    padding: 11px 23px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.login-btn {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+    color: white !important;
+    border: 1px solid #2563eb !important;
+}
+
+.register-btn {
+    background: linear-gradient(135deg, #06b6d4, #0891b2) !important;
+    color: white !important;
+    border: 1px solid #06b6d4 !important;
+}
+
+.login-btn:hover,
+.register-btn:hover {
+    transform: translateY(-5px) scale(1.05) !important;
+    box-shadow: 0 12px 28px rgba(37,99,235,0.4) !important;
+    filter: brightness(1.12);
+}
+/* ===== PREMIUM HERO BUTTONS ===== */
+
+.hero-buttons a,
+.hero-buttons button {
+    display: inline-block;
+    padding: 15px 28px !important;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.4) !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2) !important;
+    transition: all 0.35s ease !important;
+}
+
+.hero-buttons a:hover,
+.hero-buttons button:hover {
+    transform: translateY(-7px) scale(1.06) !important;
+    box-shadow: 0 18px 35px rgba(6,182,212,0.45) !important;
+    filter: brightness(1.15);
+}
+/* ===== PREMIUM SERVICES CARDS ===== */
+
+.service-card,
+.complete-service-card {
+    background: linear-gradient(145deg, #ffffff, #e8f3ff) !important;
+    border: 1px solid rgba(255,255,255,0.95) !important;
+    border-radius: 22px !important;
+    padding: 25px !important;
+    box-shadow: 0 12px 28px rgba(37,99,235,0.13) !important;
+    transition: all 0.4s ease !important;
+    transform: translateY(0);
+}
+
+.service-card:hover,
+.complete-service-card:hover {
+    transform: translateY(-12px) scale(1.03) !important;
+    box-shadow: 0 25px 45px rgba(37,99,235,0.25) !important;
+    border-color: #60a5fa !important;
+}
+
+.service-icon,
+.complete-service-icon {
+    transition: transform 0.4s ease !important;
+}
+
+.service-card:hover .service-icon,
+.complete-service-card:hover .complete-service-icon {
+    transform: scale(1.2) rotate(8deg) !important;
+}
+/* ===== PREMIUM ABOUT SECTION ===== */
+
+.about-section {
+    background: linear-gradient(135deg, #eaf4ff, #f3f0ff) !important;
+    padding: 70px 25px !important;
+    border-radius: 30px !important;
+}
+
+.about-content {
+    background: rgba(255,255,255,0.82) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.95) !important;
+    border-radius: 25px !important;
+    padding: 40px !important;
+    box-shadow: 0 18px 40px rgba(37,99,235,0.13) !important;
+    transition: all 0.4s ease !important;
+}
+
+.about-content:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 25px 50px rgba(37,99,235,0.22) !important;
+}
+/* ABOUT SECTION - PREMIUM REDESIGN */
+
+.about-section {
+    background: linear-gradient(135deg, #dbeafe, #f3e8ff) !important;
+    padding: 60px 25px !important;
+}
+
+.about-section .about-container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 35px !important;
+    align-items: center !important;
+    padding: 25px !important;
+    background: rgba(255,255,255,0.65) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid white !important;
+    border-radius: 28px !important;
+    box-shadow: 0 20px 45px rgba(37,99,235,0.18) !important;
+}
+
+.about-section .about-content {
+    background: rgba(255,255,255,0.9) !important;
+    padding: 35px !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 30px rgba(37,99,235,0.12) !important;
+    transition: all 0.4s ease !important;
+}
+
+.about-section .about-content:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 25px 45px rgba(37,99,235,0.25) !important;
+}
+
+.about-section .about-image img {
+    width: 100%;
+    border-radius: 22px !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.18) !important;
+}
+
+@media (max-width: 768px) {
+    .about-section .about-container {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* ABOUT SECTION - TRUE 3D EFFECT */
+
+.about-section .about-container {
+    position: relative !important;
+    perspective: 1200px !important;
+    transform-style: preserve-3d !important;
+}
+
+.about-section .about-image {
+    position: relative !important;
+    transform: perspective(1000px) rotateY(6deg) translateZ(25px) !important;
+    transition: all 0.5s ease !important;
+}
+
+.about-section .about-image img {
+    border-radius: 25px !important;
+    box-shadow: 20px 25px 45px rgba(8,47,101,0.25) !important;
+}
+
+.about-section .about-content {
+    position: relative !important;
+    transform: perspective(1000px) rotateY(-4deg) translateZ(35px) !important;
+    box-shadow: 15px 25px 50px rgba(8,47,101,0.2) !important;
+    transition: all 0.5s ease !important;
+}
+
+.about-section .about-container:hover .about-image {
+    transform: perspective(1000px) rotateY(0deg) translateZ(45px) scale(1.02) !important;
+}
+
+.about-section .about-container:hover .about-content {
+    transform: perspective(1000px) rotateY(0deg) translateZ(55px) translateY(-8px) !important;
+    box-shadow: 20px 30px 60px rgba(37,99,235,0.3) !important;
+}
+/* PREMIUM 3D FOOTER DESIGN */
+
+.main-footer {
+    position: relative;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #0e7490) !important;
+    color: #ffffff !important;
+    padding: 65px 8% 25px !important;
+    border-top: 2px solid rgba(255,255,255,0.25);
+    box-shadow: 0 -15px 40px rgba(37,99,235,0.2);
+    perspective: 1000px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 35px;
+    transform-style: preserve-3d;
+}
+
+.footer-column {
+    padding: 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+}
+
+.footer-column:hover {
+    transform: translateY(-10px) rotateX(3deg);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+}
+
+.footer-column h2,
+.footer-column h3 {
+    color: #ffffff !important;
+}
+
+.footer-column p,
+.footer-column a {
+    color: #dbeafe !important;
+    line-height: 1.8;
+}
+
+.footer-column a {
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-column a:hover {
+    color: #67e8f9 !important;
+    padding-left: 6px;
+}
+/* TECHLYNX HEALTHCARE - MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 8px !important;
+    }
+
+    .navigation a {
+        padding: 9px 12px !important;
+        font-size: 13px !important;
+    }
+
+    .hero {
+        padding: 55px 20px !important;
+        min-height: auto !important;
+        text-align: center !important;
+    }
+
+    .hero h1 {
+        font-size: 32px !important;
+    }
+
+    .hero p {
+        font-size: 15px !important;
+    }
+
+    .hero-buttons {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+    }
+
+    .about-section .about-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr !important;
+    }
+
+    .footer-column {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 27px !important;
+    }
+
+    .hero-buttons a,
+    .hero-buttons button {
+        width: 100% !important;
+        text-align: center !important;
+    }
+
+    .main-footer {
+        padding: 40px 15px 20px !important;
+    }
+}
+/* MOBILE HEADER FIX */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 7px !important;
+        width: 100% !important;
+    }
+
+    .navigation a {
+        padding: 8px 10px !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+    }
+
+    .login-btn,
+    .register-btn {
+        width: 105px !important;
+        min-width: 105px !important;
+        height: 42px !important;
+        padding: 0 10px !important;
+        margin: 5px !important;
+        font-size: 13px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+}
+/* MOBILE NAVIGATION - PREMIUM LAYOUT */
+
+@media (max-width: 768px) {
+
+    .navigation {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        padding: 12px 8px !important;
+        box-sizing: border-box !important;
+    }
+
+    .navigation a {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 9px 11px !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+        white-space: nowrap !important;
+        box-sizing: border-box !important;
+    }
+
+    #myAppointmentsLink {
+        white-space: nowrap !important;
+    }
+
+    .login-btn,
+    .register-btn {
+        width: 110px !important;
+        min-width: 110px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        margin: 5px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+}
+@media (max-width: 768px) {
+
+    .header-buttons {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .header-buttons .login-btn,
+    .header-buttons .register-btn {
+        flex: 0 0 120px !important;
+        width: 120px !important;
+        min-width: 120px !important;
+        height: 44px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+/* TECHLYNX MOBILE HEADER COMPLETE FIX */
+
+@media (max-width: 768px) {
+
+    .header {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding: 15px 10px !important;
+        gap: 15px !important;
+        box-sizing: border-box !important;
+    }
+
+    .logo-section {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .logo-section img {
+        width: 110px !important;
+        height: auto !important;
+    }
+
+    .navigation {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 7px !important;
+    }
+
+    .navigation a {
+        padding: 8px 10px !important;
+        margin: 0 !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    .header-buttons {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    .header-buttons .login-btn,
+    .header-buttons .register-btn {
+        width: 120px !important;
+        min-width: 120px !important;
+        height: 42px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+}
+/* MOBILE PREMIUM 3D EFFECTS */
+
+@media (max-width: 768px) {
+
+    /* 3D Hero */
+    .hero {
+        transform-style: preserve-3d !important;
+        box-shadow: 0 15px 35px rgba(37,99,235,0.25) !important;
+        border-radius: 0 0 28px 28px !important;
+    }
+
+    .hero::before {
+        opacity: 0.8 !important;
+        transform: translateZ(-20px) scale(0.9) !important;
+    }
+
+    /* 3D Hospital and Doctor Cards */
+    .hospital-card,
+    .doctor-card {
+        transform: perspective(800px) rotateX(2deg) !important;
+        box-shadow: 0 12px 28px rgba(37,99,235,0.22) !important;
+        border: 1px solid #bfdbfe !important;
+    }
+
+    /* 3D Services */
+    .service-card,
+    .complete-service-card {
+        transform: perspective(800px) rotateX(2deg) !important;
+        box-shadow: 0 12px 28px rgba(37,99,235,0.2) !important;
+    }
+
+    /* 3D About */
+    .about-section .about-image {
+        transform: perspective(800px) rotateY(3deg) !important;
+    }
+
+    .about-section .about-content {
+        transform: perspective(800px) rotateY(-2deg) translateZ(15px) !important;
+        box-shadow: 0 15px 30px rgba(37,99,235,0.2) !important;
+    }
+
+    /* 3D Footer */
+    .footer-column {
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25) !important;
+        border: 1px solid rgba(255,255,255,0.2) !important;
+    }
+}
+/* FINAL MOBILE PREMIUM 3D DESIGN */
+
+@media (max-width: 768px) {
+
+    .hero {
+        position: relative !important;
+        isolation: isolate !important;
+        box-shadow: 0 20px 45px rgba(15, 60, 150, 0.35) !important;
+        border-radius: 0 0 30px 30px !important;
+    }
+
+    .hero::before {
+        opacity: 1 !important;
+    }
+
+    .hospital-card,
+    .doctor-card,
+    .service-card,
+    .complete-service-card {
+        position: relative !important;
+        transform: translateY(0) !important;
+        border: 1px solid rgba(255,255,255,0.95) !important;
+        box-shadow:
+            0 8px 15px rgba(30,64,175,0.12),
+            0 18px 35px rgba(30,64,175,0.18),
+            inset 0 1px 3px rgba(255,255,255,0.9) !important;
+        border-radius: 22px !important;
+    }
+
+    .hospital-card img,
+    .doctor-card img {
+        border-radius: 18px 18px 0 0;
+    }
+
+    .about-section .about-container {
+        background: rgba(255,255,255,0.72) !important;
+        backdrop-filter: blur(18px) !important;
+        box-shadow: 0 20px 45px rgba(37,99,235,0.25) !important;
+        border: 1px solid rgba(255,255,255,0.9) !important;
+    }
+
+    .about-section .about-image img,
+    .about-section .about-content {
+        box-shadow: 0 15px 35px rgba(30,64,175,0.25) !important;
+        border-radius: 22px !important;
+    }
+
+    .footer-column {
+        background: rgba(255,255,255,0.12) !important;
+        backdrop-filter: blur(18px) !important;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3) !important;
+        border: 1px solid rgba(255,255,255,0.25) !important;
+    }
 }
