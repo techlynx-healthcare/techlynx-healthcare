@@ -2661,3 +2661,8 @@ html {
 /* HERO 3D DEPTH FIX */
 .hero { perspective: 1200px; transform-style: preserve-3d; }
 .hero-content { transform: translateZ(45px); }
+
+/* PREMIUM NAVBAR 3D */
+.navigation { perspective: 1000px; transform-style: preserve-3d; box-shadow: 0 12px 30px rgba(0,50,120,0.16) !important; border: 1px solid rgba(255,255,255,0.65) !important; }
+.navigation a { transition: all 0.3s ease !important; }
+.navigation a:hover { transform: translateY(-3px) scale(1.05); text-shadow: 0 4px 10px rgba(37,99,235,0.25); }
