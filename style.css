@@ -2658,3 +2658,6 @@ html {
         border: 1px solid rgba(255,255,255,0.25) !important;
     }
 }
+/* HERO 3D DEPTH FIX */
+.hero { perspective: 1200px; transform-style: preserve-3d; }
+.hero-content { transform: translateZ(45px); }
