@@ -334,7 +334,8 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fTJOICabPth57lOtgqoqGQ_34lvBaub
 
 const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
+    SUPABASE_PUBLISHABLE_KEY,
+    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }
 );
 // Check existing patient login session on page load
 supabaseClient.auth.getSession().then(({ data, error }) => {
@@ -345,7 +346,12 @@ supabaseClient.auth.getSession().then(({ data, error }) => {
     }
 
     if (data.session) {
+        document.getElementById("patientLogoutBtn").style.display = "inline-block";
         document.getElementById("myAppointmentsLink").style.display = "inline-block";
+document.getElementById("myAppointments").classList.add("dashboard-visible");
+        loadMyAppointments();
+        document.getElementById("myAppointments").style.display = "block";
+        document.getElementById("myAppointments").classList.add("dashboard-visible");
     }
 
 });
@@ -426,18 +432,22 @@ document.getElementById("authForm").addEventListener("submit", async function (e
 
         } else {
 
-            const { error } = await supabaseClient.auth.signInWithPassword({
-                email: email,
-                password: password
-            });
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+});
+
 
             if (error) throw error;
 
             message.textContent = "Login successful! Welcome to Techlynx Healthcare.";
 
 // Show My Appointments link after login
+document.getElementById("patientLogoutBtn").style.display = "inline-block";
 document.getElementById("myAppointmentsLink").style.display = "inline-block";
-
+document.getElementById("myAppointments").classList.add("dashboard-visible");
+document.getElementById("myAppointments").style.display = "block";
+await loadMyAppointments();
 setTimeout(closeAuthPopup, 1500);
         }
 
@@ -596,3 +606,20 @@ appointmentsList.appendChild(card);
 
     }
 }
+document.getElementById("patientLogoutBtn")?.addEventListener("click", async function () {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+    }
+    document.getElementById("myAppointments").style.display = "none";
+    document.getElementById("myAppointments").classList.remove("dashboard-visible");
+    document.getElementById("myAppointmentsLink").style.display = "none";
+    document.getElementById("loginBtn").style.display = "inline-block";
+    document.getElementById("registerBtn").style.display = "inline-block";
+    document.getElementById("patientLogoutBtn").style.display = "none";
+    alert("Logged out successfully!");
+});
+
+
+
