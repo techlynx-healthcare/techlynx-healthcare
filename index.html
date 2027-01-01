@@ -874,7 +874,45 @@
             <h4>Hospital Information</h4>
             <p id="hospitalProfileInfo"></p>
         </div>
+        <!-- HOSPITAL DOCTOR MANAGEMENT -->
+<div class="hospital-doctor-management">
 
+    <h4>Doctor Management</h4>
+    <p>Add and manage your hospital doctors.</p>
+
+    <form id="addDoctorForm">
+
+        <input type="text" id="doctorName"
+            placeholder="Doctor Full Name" required>
+
+        <input type="text" id="doctorSpecialization"
+            placeholder="Specialization" required>
+
+        <input type="text" id="doctorQualification"
+            placeholder="Qualification">
+
+        <input type="number" id="doctorExperience"
+            placeholder="Experience (Years)" min="0">
+
+        <input type="number" id="doctorFee"
+            placeholder="Consultation Fee" min="0">
+
+        <input type="tel" id="doctorPhone"
+            placeholder="Contact Number">
+
+        <button type="submit">Add Doctor</button>
+
+    </form>
+
+    <p id="doctorMessage"></p>
+
+    <h4>Registered Doctors</h4>
+
+    <div id="hospitalDoctorsList">
+        No doctors added yet.
+    </div>
+
+</div>
         <div class="hospital-appointment-area">
             <h4>Patient Appointments</h4>
             <div id="hospitalAppointmentsList">

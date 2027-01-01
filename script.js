@@ -751,6 +751,158 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
+    // HOSPITAL DOCTOR MANAGEMENT
+    const addDoctorForm = document.getElementById("addDoctorForm");
+    const hospitalDoctorsList = document.getElementById("hospitalDoctorsList");
+
+    async function loadHospitalDoctors() {
+        if (!hospitalDoctorsList) return;
+
+        const { data: { user } } = await supabaseClient.auth.getUser();
+
+        if (!user) return;
+
+        const { data: doctors, error } = await supabaseClient
+            .from("doctors")
+            .select("*")
+            .eq("hospital_id", user.id)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            hospitalDoctorsList.textContent = error.message;
+            return;
+        }
+
+        hospitalDoctorsList.innerHTML = "";
+
+        if (!doctors || doctors.length === 0) {
+            hospitalDoctorsList.textContent = "No doctors added yet.";
+            return;
+        }
+
+        doctors.forEach(function (doctor) {
+            const card = document.createElement("div");
+            const details = document.createElement("p");
+            const deleteButton = document.createElement("button");
+
+            details.textContent =
+                doctor.doctor_name + " | " +
+                doctor.specialization + " | " +
+                doctor.qualification + " | " +
+                doctor.experience_years + " Years | Fee: " +
+                doctor.consultation_fee;
+
+            deleteButton.textContent = "Delete Doctor";
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit Doctor";
+
+            editButton.addEventListener("click", async function () {
+                const doctorName = prompt("Doctor Name:", doctor.doctor_name);
+                if (doctorName === null) return;
+
+                const specialization = prompt("Specialization:", doctor.specialization);
+                if (specialization === null) return;
+
+                const qualification = prompt("Qualification:", doctor.qualification || "");
+                if (qualification === null) return;
+
+                const experience = prompt("Experience:", doctor.experience_years);
+                if (experience === null) return;
+
+                const fee = prompt("Consultation Fee:", doctor.consultation_fee);
+                if (fee === null) return;
+
+                const phone = prompt("Contact Number:", doctor.phone || "");
+                if (phone === null) return;
+
+                const { error } = await supabaseClient
+                    .from("doctors")
+                    .update({
+                        doctor_name: doctorName.trim(),
+                        specialization: specialization.trim(),
+                        qualification: qualification.trim(),
+                        experience_years: Number(experience) || 0,
+                        consultation_fee: Number(fee) || 0,
+                        phone: phone.trim()
+                    })
+                    .eq("id", doctor.id)
+                    .eq("hospital_id", user.id);
+
+                if (error) {
+                    alert(error.message);
+                    return;
+                }
+
+                alert("Doctor details updated successfully!");
+                await loadHospitalDoctors();
+            });
+
+            card.appendChild(editButton);
+
+            deleteButton.addEventListener("click", async function () {
+                if (!confirm("Delete this doctor?")) return;
+
+                const { error } = await supabaseClient
+                    .from("doctors")
+                    .delete()
+                    .eq("id", doctor.id)
+                    .eq("hospital_id", user.id);
+
+                if (error) {
+                    alert(error.message);
+                    return;
+                }
+
+                loadHospitalDoctors();
+            });
+
+            card.appendChild(details);
+            card.appendChild(deleteButton);
+            hospitalDoctorsList.appendChild(card);
+        });
+
+        const totalDoctors = document.getElementById("hospitalTotalDoctors");
+        if (totalDoctors) totalDoctors.textContent = doctors.length;
+    }
+
+    if (addDoctorForm) {
+        addDoctorForm.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const message = document.getElementById("doctorMessage");
+            message.textContent = "Adding doctor...";
+
+            const { data: { user }, error: userError } =
+                await supabaseClient.auth.getUser();
+
+            if (userError || !user) {
+                message.textContent = "Please login as a hospital.";
+                return;
+            }
+
+            const { error } = await supabaseClient.from("doctors").insert({
+                hospital_id: user.id,
+                doctor_name: document.getElementById("doctorName").value.trim(),
+                specialization: document.getElementById("doctorSpecialization").value.trim(),
+                qualification: document.getElementById("doctorQualification").value.trim(),
+                experience_years: Number(document.getElementById("doctorExperience").value) || 0,
+                consultation_fee: Number(document.getElementById("doctorFee").value) || 0,
+                phone: document.getElementById("doctorPhone").value.trim()
+            });
+
+            if (error) {
+                message.textContent = error.message;
+                return;
+            }
+
+            message.textContent = "Doctor added successfully!";
+            addDoctorForm.reset();
+            await loadHospitalDoctors();
+        });
+
+        loadHospitalDoctors();
+    }
     logout.addEventListener("click", async function () {
         const { error } = await supabaseClient.auth.signOut();
 
