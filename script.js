@@ -698,6 +698,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 email: hospitalEmail,
                 password: password,
                 options: {
+                    emailRedirectTo: "https://techlynx-healthcare.github.io/techlynx-healthcare/",
                     data: {
                         account_type: "hospital",
                         hospital_name: hospitalName,
