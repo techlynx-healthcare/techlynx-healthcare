@@ -2728,3 +2728,210 @@ html {
         flex-wrap: wrap !important;
     }
 }
+
+/* =====================================
+   TECHLYNX HOSPITAL PORTAL DESIGN
+===================================== */
+
+.hospital-portal {
+    padding: 70px 7%;
+    background: linear-gradient(135deg, #eef5ff, #f8fbff);
+}
+
+.portal-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.portal-heading h2 {
+    font-size: 34px;
+    color: #123b70;
+    margin-bottom: 12px;
+}
+
+.portal-heading p {
+    color: #64748b;
+}
+
+.portal-card {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(20, 65, 120, 0.12);
+    border: 1px solid #e2eaf5;
+}
+
+.portal-card h3 {
+    color: #164783;
+    margin-bottom: 22px;
+}
+
+.portal-card form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.portal-card input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dfeb;
+    border-radius: 9px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.portal-card input:focus {
+    outline: none;
+    border-color: #2878d0;
+    box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+.portal-card form button {
+    grid-column: 1 / -1;
+    padding: 15px;
+    background: linear-gradient(135deg, #1766bd, #123d79);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.portal-card form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(23, 102, 189, 0.25);
+}
+
+.portal-card a {
+    color: #1766bd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+#hospitalLogout {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.hospital-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.hospital-stat {
+    padding: 25px 12px;
+    text-align: center;
+    background: linear-gradient(135deg, #e5f1ff, #f5f9ff);
+    border-radius: 12px;
+}
+
+.hospital-stat h3 {
+    font-size: 30px;
+    color: #1766bd;
+    margin-bottom: 8px;
+}
+
+.hospital-profile-details,
+.hospital-appointment-area {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f7faff;
+    border-radius: 12px;
+}
+
+#hospitalRegisterMessage,
+#hospitalLoginMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .hospital-portal {
+        padding: 45px 5%;
+    }
+
+    .portal-card {
+        padding: 22px;
+    }
+
+    .portal-card form {
+        grid-template-columns: 1fr;
+    }
+
+    .hospital-dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .portal-heading h2 {
+        font-size: 26px;
+    }
+
+    .portal-card {
+        padding: 17px;
+    }
+}
+
+/* HOSPITAL PORTAL FORM VISIBILITY FIX */
+
+#hospitalRegisterSection,
+#hospitalLoginSection,
+#hospitalDashboard {
+    display: block;
+}
+
+#hospitalRegisterSection[hidden],
+#hospitalLoginSection[hidden],
+#hospitalDashboard[hidden] {
+    display: none !important;
+}
+
+#hospitalRegisterForm,
+#hospitalLoginForm {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#hospitalRegisterForm input,
+#hospitalLoginForm input {
+    display: block !important;
+    width: 100% !important;
+    min-height: 48px;
+    padding: 13px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #123b70;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    #hospitalRegisterForm,
+    #hospitalLoginForm {
+        grid-template-columns: 1fr;
+    }
+}

@@ -774,6 +774,120 @@
 <!-- End Patient Dashboard Section -->
 <!-- Techlynx Healthcare Footer -->
 
+<!-- TECHLYNX HOSPITAL PORTAL -->
+
+<section id="hospitalPortal" class="hospital-portal">
+
+    <div class="portal-heading">
+        <h2>Hospital Partner Portal</h2>
+        <p>Manage your hospital, doctors and patient appointments.</p>
+    </div>
+
+    <!-- Hospital Registration -->
+    <div id="hospitalRegisterSection" class="portal-card">
+        <h3>Hospital Registration</h3>
+
+        <form id="hospitalRegisterForm">
+
+            <input type="text" id="hospitalName"
+                   placeholder="Hospital Name" required>
+
+            <input type="text" id="hospitalLocation"
+                   placeholder="Hospital Location" required>
+
+            <input type="email" id="hospitalEmail"
+                   placeholder="Official Email Address" required>
+
+            <input type="tel" id="hospitalPhone"
+                   placeholder="Contact Number" required>
+
+            <input type="text" id="hospitalType"
+                   placeholder="Hospital Type" required>
+
+            <input type="password" id="hospitalPassword"
+                   placeholder="Create Password" required minlength="6">
+
+            <button type="submit">Register Hospital</button>
+
+        </form>
+
+        <p id="hospitalRegisterMessage"></p>
+
+        <p>Already registered?
+            <a href="#" id="showHospitalLogin">Hospital Login</a>
+        </p>
+    </div>
+
+    <!-- Hospital Login -->
+    <div id="hospitalLoginSection" class="portal-card" hidden>
+
+        <h3>Hospital Login</h3>
+
+        <form id="hospitalLoginForm">
+
+            <input type="email" id="hospitalLoginEmail"
+                   placeholder="Registered Email" required>
+
+            <input type="password" id="hospitalLoginPassword"
+                   placeholder="Password" required>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p id="hospitalLoginMessage"></p>
+
+        <a href="#" id="showHospitalRegister">Create Hospital Account</a>
+
+    </div>
+
+    <!-- Hospital Dashboard -->
+    <div id="hospitalDashboard" class="portal-card" hidden>
+
+        <div class="dashboard-heading">
+            <h3>Hospital Dashboard</h3>
+            <button type="button" id="hospitalLogout">Logout</button>
+        </div>
+
+        <h4 id="hospitalWelcome">Welcome Hospital</h4>
+
+        <div class="hospital-dashboard-stats">
+
+            <div class="hospital-stat">
+                <h3 id="hospitalTotalDoctors">0</h3>
+                <p>Total Doctors</p>
+            </div>
+
+            <div class="hospital-stat">
+                <h3 id="hospitalTotalAppointments">0</h3>
+                <p>Total Appointments</p>
+            </div>
+
+            <div class="hospital-stat">
+                <h3 id="hospitalPendingAppointments">0</h3>
+                <p>Pending Appointments</p>
+            </div>
+
+        </div>
+
+        <div class="hospital-profile-details">
+            <h4>Hospital Information</h4>
+            <p id="hospitalProfileInfo"></p>
+        </div>
+
+        <div class="hospital-appointment-area">
+            <h4>Patient Appointments</h4>
+            <div id="hospitalAppointmentsList">
+                No appointments available.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END HOSPITAL PORTAL -->
+
 <footer class="main-footer">
 
     <div class="footer-container">
