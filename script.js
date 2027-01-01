@@ -418,7 +418,8 @@ document.getElementById("authForm").addEventListener("submit", async function (e
                 email: email,
                 password: password,
                 options: {
-                    data: {
+    emailRedirectTo: "https://techlynx-healthcare.github.io/techlynx-healthcare/",
+    data: {
                         full_name: name
                     }
                 }
@@ -621,5 +622,149 @@ document.getElementById("patientLogoutBtn")?.addEventListener("click", async fun
     alert("Logged out successfully!");
 });
 
+/* =====================================
+   TECHLYNX HOSPITAL PORTAL
+   UI INTERACTIONS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const registerSection = document.getElementById("hospitalRegisterSection");
+    const loginSection = document.getElementById("hospitalLoginSection");
+    const dashboard = document.getElementById("hospitalDashboard");
+
+    const registerForm = document.getElementById("hospitalRegisterForm");
+    const loginForm = document.getElementById("hospitalLoginForm");
+
+    const showLogin = document.getElementById("showHospitalLogin");
+    const showRegister = document.getElementById("showHospitalRegister");
+    const logout = document.getElementById("hospitalLogout");
+
+    if (!registerSection || !loginSection || !dashboard) return;
+
+    showLogin.addEventListener("click", function (e) {
+        e.preventDefault();
+        registerSection.hidden = true;
+        loginSection.hidden = false;
+        dashboard.hidden = true;
+    });
+
+    showRegister.addEventListener("click", function (e) {
+        e.preventDefault();
+        registerSection.hidden = false;
+        loginSection.hidden = true;
+        dashboard.hidden = true;
+    });
+    async function loadHospitalDashboard(user) {
+        const { data: hospital, error } = await supabaseClient
+            .from("hospitals")
+            .select("*")
+            .eq("id", user.id)
+            .single();
+
+        if (error || !hospital) {
+            throw new Error("Hospital profile not found. Please contact support.");
+        }
+
+        document.getElementById("hospitalWelcome").textContent =
+            "Welcome, " + hospital.hospital_name;
+
+        document.getElementById("hospitalProfileInfo").textContent =
+            "Location: " + hospital.hospital_location +
+            " | Email: " + hospital.hospital_email +
+            " | Phone: " + hospital.hospital_phone +
+            " | Type: " + hospital.hospital_type;
+
+        registerSection.hidden = true;
+        loginSection.hidden = true;
+        dashboard.hidden = false;
+    }
+
+    registerForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const message = document.getElementById("hospitalRegisterMessage");
+        message.textContent = "Registering hospital...";
+
+        const hospitalName = document.getElementById("hospitalName").value.trim();
+        const hospitalLocation = document.getElementById("hospitalLocation").value.trim();
+        const hospitalEmail = document.getElementById("hospitalEmail").value.trim();
+        const hospitalPhone = document.getElementById("hospitalPhone").value.trim();
+        const hospitalType = document.getElementById("hospitalType").value;
+        const password = document.getElementById("hospitalPassword").value;
+
+        try {
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: hospitalEmail,
+                password: password,
+                options: {
+                    data: {
+                        account_type: "hospital",
+                        hospital_name: hospitalName,
+                        hospital_location: hospitalLocation,
+                        hospital_phone: hospitalPhone,
+                        hospital_type: hospitalType
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            if (data.session) {
+                await loadHospitalDashboard(data.user);
+                message.textContent = "Hospital registration successful!";
+            } else {
+                message.textContent =
+                    "Registration successful! Please verify your email, then login.";
+                registerSection.hidden = true;
+                loginSection.hidden = false;
+            }
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    });
+
+    loginForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const message = document.getElementById("hospitalLoginMessage");
+        message.textContent = "Logging in...";
+
+        const email = document.getElementById("hospitalLoginEmail").value.trim();
+        const password = document.getElementById("hospitalLoginPassword").value;
+
+        try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) throw error;
+
+            await loadHospitalDashboard(data.user);
+            message.textContent = "Login successful!";
+
+        } catch (error) {
+            message.textContent = error.message;
+        }
+    });
+
+    logout.addEventListener("click", async function () {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        dashboard.hidden = true;
+        loginSection.hidden = false;
+        registerSection.hidden = true;
+        loginForm.reset();
+    });
 
 
+
+
+});
