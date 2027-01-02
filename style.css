@@ -1,5 +1,5 @@
 ﻿
-/* Techlynx Healthcare - Main Design */
+/* GHS - Main Design */
 
 * {
     margin: 0;
@@ -580,7 +580,7 @@ p {
     }
 }
 
-/* Why Choose Techlynx Healthcare Section */
+/* Why Choose GHS Section */
 
 .why-choose-section {
     padding: 85px 6%;
@@ -648,7 +648,7 @@ p {
     }
 }
 
-/* About Techlynx Healthcare Section */
+/* About GHS Section */
 
 .about-section {
     padding: 90px 7%;
@@ -952,7 +952,7 @@ p {
     }
 }
 
-/* Techlynx Healthcare Footer */
+/* GHS Footer */
 
 .main-footer {
     background-color: #102b46;
@@ -1551,7 +1551,7 @@ section {
 }
 
 /* =================================
-   TECHLYNX HEALTHCARE - PREMIUM UI
+   GHS - PREMIUM UI
    3D + GLASSMORPHISM DESIGN
 ================================= */
 
@@ -1759,7 +1759,7 @@ body {
     box-shadow: 0 22px 40px rgba(37,99,235,0.25) !important;
 }
 
-/* ===== TECHLYNX HEALTHCARE - 3D PREMIUM REDESIGN ===== */
+/* ===== GHS - 3D PREMIUM REDESIGN ===== */
 
 body {
     background: linear-gradient(135deg, #eaf4ff, #f4f0ff, #e8fbff) !important;
@@ -2319,7 +2319,7 @@ html {
     color: #67e8f9 !important;
     padding-left: 6px;
 }
-/* TECHLYNX HEALTHCARE - MOBILE RESPONSIVE */
+/* GHS - MOBILE RESPONSIVE */
 
 @media (max-width: 768px) {
 
@@ -3298,5 +3298,6 @@ html {
 .logo-section .ghs-title-word:nth-child(3) .ghs-title-letter {
     animation-delay: 0.5s !important;
 }
+
 
 

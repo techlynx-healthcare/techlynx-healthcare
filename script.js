@@ -1,4 +1,4 @@
-// Disable browser scroll position restoration
+﻿// Disable browser scroll position restoration
 if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
 }
@@ -441,7 +441,7 @@ document.getElementById("authForm").addEventListener("submit", async function (e
 
             if (error) throw error;
 
-            message.textContent = "Login successful! Welcome to Techlynx Healthcare.";
+            message.textContent = "Login successful! Welcome to GHS.";
 
 // Show My Appointments link after login
 document.getElementById("patientLogoutBtn").style.display = "inline-block";
@@ -921,3 +921,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 });
+
