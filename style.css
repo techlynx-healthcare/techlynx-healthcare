@@ -1,4 +1,4 @@
-
+﻿
 /* Techlynx Healthcare - Main Design */
 
 * {
@@ -1933,23 +1933,7 @@ html {
         transform: translateY(-5px) !important;
     }
 }
-/* FLOATING MEDICAL ELEMENTS */
-.hero {
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-content::after {
-    content: "✚  🏥  💊";
-    position: absolute;
-    right: -300px;
-    top: 40px;
-    font-size: 38px;
-    letter-spacing: 35px;
-    opacity: 0.35;
-    animation: medicalFloat 6s ease-in-out infinite;
-    pointer-events: none;
-}
+/* Hero floating medical symbols removed */
 
 @keyframes medicalFloat {
     0%, 100% {
@@ -2935,3 +2919,384 @@ html {
         grid-template-columns: 1fr;
     }
 }
+
+/* GHS Premium 3D Branding */
+.ghs-3d-title {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #d4af37;
+    text-shadow:
+        1px 1px 0 #8a681c,
+        2px 2px 0 #705015,
+        3px 3px 0 #49350d,
+        0 5px 12px rgba(0,0,0,0.45);
+}
+
+.ghs-3d-title span {
+    display: block;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+
+/* GHS Strong Metallic 3D Title */
+.ghs-3d-title {
+    font-size: 38px !important;
+    font-weight: 1000 !important;
+    letter-spacing: 2px;
+    background: linear-gradient(
+        135deg,
+        #fff4b0 0%,
+        #d4af37 25%,
+        #ffffff 45%,
+        #b8860b 65%,
+        #ffe680 85%,
+        #8a6500 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 3px 0 #183b68)
+            drop-shadow(4px 6px 0 #0a2342)
+            drop-shadow(0 10px 12px rgba(0,0,0,.45));
+    transform: perspective(500px) rotateX(8deg);
+}
+
+.ghs-3d-title span {
+    display: block;
+    font-size: 17px !important;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
+    text-shadow:
+        1px 1px 0 #55718f,
+        2px 2px 0 #243e5c,
+        0 5px 8px rgba(0,0,0,.5);
+}
+
+
+/* GHS Header Premium 3D Title */
+.logo-section span {
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px;
+    background: linear-gradient(
+        135deg,
+        #fff4b0,
+        #d4af37,
+        #ffffff,
+        #b8860b,
+        #ffe680
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(1px 2px 0 #183b68)
+        drop-shadow(2px 4px 0 #0a2342)
+        drop-shadow(0 5px 6px rgba(0,0,0,.35));
+}
+
+
+/* GHS Header Blue Silver 3D Theme */
+.logo-section span {
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #b8eaff 20%,
+        #168bdf 45%,
+        #0752a0 65%,
+        #55eaff 85%,
+        #ffffff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(1px 2px 0 #06376c)
+        drop-shadow(2px 4px 0 #04264d)
+        drop-shadow(0 5px 8px rgba(0,130,255,.35));
+}
+
+
+/* GHS Elegant Slim 3D Header */
+.logo-section span {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #b8eaff 30%,
+        #168bdf 65%,
+        #55dfff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(1px 1px 0 #0752a0)
+        drop-shadow(0 2px 3px rgba(0,100,200,.20));
+}
+
+
+/* GHS Flowing Water Title Animation */
+.logo-section span {
+    
+    display: inline-block;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 5px 4px rgba(0,80,160,0.30));
+}
+.logo-section span {
+    position: relative;
+    overflow: visible;
+}
+.logo-section span {
+    position: relative !important;
+    display: inline-block !important;
+    overflow: visible !important;
+}
+@'
+.ghs-flower-title {
+    position: relative !important;
+    overflow: visible !important;
+}
+.ghs-petal {
+    position: absolute !important;
+    top: -30px;
+    z-index: 9999;
+    font-size: 16px;
+    pointer-events: none;
+    
+}
+.petal-one { left: 15%; animation-delay: 0s; }
+.petal-two { left: 50%; animation-delay: 1s; }
+.petal-three { left: 85%; animation-delay: 2s; }
+
+.ghs-petal {
+    font-size: 18px !important;
+    
+}
+.petal-one { left: 10%; animation-delay: 0s !important; }
+.petal-two { left: 35%; animation-delay: 1s !important; }
+.petal-three { left: 65%; animation-delay: 2s !important; }
+
+.ghs-flower-title {
+    position: relative !important;
+    display: inline-block !important;
+    overflow: visible !important;
+}
+.logo-section .ghs-flower-title .ghs-petal {
+    position: absolute !important;
+    display: block !important;
+    top: -35px !important;
+    z-index: 99999 !important;
+    font-size: 19px !important;
+    opacity: 0;
+    visibility: visible !important;
+    pointer-events: none;
+    animation: ghsRoseRain 2.5s linear infinite !important;
+}
+.logo-section .ghs-flower-title .petal-one {
+    left: 10% !important;
+    animation-delay: 0s !important;
+}
+.logo-section .ghs-flower-title .petal-two {
+    left: 50% !important;
+    animation-delay: 0.8s !important;
+}
+.logo-section .ghs-flower-title .petal-three {
+    left: 85% !important;
+    animation-delay: 1.6s !important;
+}
+@keyframes ghsRoseRain {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100px) rotate(360deg); opacity: 0; }
+}
+.logo-section .ghs-flower-title .petal-four { left: 20% !important; animation-delay: 0.4s !important; }
+.logo-section .ghs-flower-title .petal-five { left: 40% !important; animation-delay: 1.2s !important; }
+.logo-section .ghs-flower-title .petal-six { left: 70% !important; animation-delay: 2s !important; }
+.logo-section .ghs-flower-title .petal-one { left: 10% !important; }
+.logo-section .ghs-flower-title .petal-two { left: 30% !important; }
+.logo-section .ghs-flower-title .petal-three { left: 55% !important; }
+.logo-section .ghs-flower-title .ghs-petal {
+    filter: none !important;
+    -webkit-text-fill-color: initial !important;
+    background: none !important;
+    color: initial !important;
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif !important;
+    font-size: 19px !important;
+    opacity: 1;
+}
+
+.logo-section .ghs-flower-title {
+    display: inline-block !important;
+    position: relative !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.4px !important;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #b9eaff 20%,
+        #168bdf 45%,
+        #0752a0 65%,
+        #55dfff 85%,
+        #ffffff 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    text-shadow: 1px 2px 2px rgba(0,45,100,0.35) !important;
+    filter: drop-shadow(0 2px 2px rgba(0,80,160,0.25));
+}
+.logo-section .ghs-flower-title .ghs-petal {
+    -webkit-text-fill-color: initial !important;
+}
+
+/* GHS letters floating animation */
+.logo-section .ghs-flower-title .ghs-floating-letters {
+    display: inline-flex !important;
+    gap: 2px;
+    vertical-align: baseline;
+}
+
+.logo-section .ghs-flower-title .ghs-floating-letters > span {
+    display: inline-block !important;
+    background: linear-gradient(135deg, #ffffff, #b8eaff, #168bdf, #55dfff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+    animation: ghsLettersFloat 2.8s ease-in-out infinite;
+}
+
+.logo-section .ghs-floating-letters > span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.logo-section .ghs-floating-letters > span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.logo-section .ghs-floating-letters > span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes ghsLettersFloat {
+    0%, 100% {
+        transform: translateY(0) rotateX(0deg);
+    }
+    50% {
+        transform: translateY(-6px) rotateX(8deg);
+    }
+}
+
+
+/* Float only G, H and S in the existing title */
+.logo-section .ghs-title-letter {
+    display: inline-block !important;
+    animation: ghsTitleInitialFloat 2.8s ease-in-out infinite;
+}
+.logo-section .ghs-title-letter:nth-of-type(1) { animation-delay: 0s; }
+.logo-section .ghs-title-letter:nth-of-type(2) { animation-delay: 0.25s; }
+.logo-section .ghs-title-letter:nth-of-type(3) { animation-delay: 0.5s; }
+
+@keyframes ghsTitleInitialFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+
+/* Preserve original title spacing */
+.logo-section .ghs-title-letter {
+    margin: 0 !important;
+    padding: 0 !important;
+    letter-spacing: inherit !important;
+    position: relative;
+    left: 0 !important;
+}
+
+.logo-section .ghs-flower-title {
+    word-spacing: normal !important;
+}
+
+
+/* Keep the complete GHS title on one line */
+.logo-section .ghs-flower-title {
+    white-space: nowrap !important;
+    display: inline-block !important;
+    width: max-content !important;
+    max-width: none !important;
+}
+
+
+/* Display GHS title in three separate lines */
+.logo-section .ghs-flower-title {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+    width: auto !important;
+}
+
+/* GHS title: three complete words on separate lines */
+.logo-section .ghs-flower-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+}
+
+.logo-section .ghs-flower-title .ghs-title-letter {
+    display: inline-block !important;
+    white-space: pre !important;
+}
+
+.logo-section .ghs-flower-title {
+    word-spacing: normal !important;
+}
+
+/* GHS title - three complete words */
+.logo-section .ghs-flower-title {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    white-space: normal !important;
+    line-height: 1.2 !important;
+}
+
+.logo-section .ghs-title-word {
+    display: block !important;
+    white-space: nowrap !important;
+}
+
+.logo-section .ghs-title-letter {
+    display: inline-block !important;
+    animation: ghsTitleInitialFloat 2.8s ease-in-out infinite !important;
+}
+
+.logo-section .ghs-title-word:nth-child(2) .ghs-title-letter {
+    animation-delay: 0.25s !important;
+}
+
+.logo-section .ghs-title-word:nth-child(3) .ghs-title-letter {
+    animation-delay: 0.5s !important;
+}
+
+
